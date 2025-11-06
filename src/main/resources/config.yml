@@ -1,0 +1,24 @@
+# UHC Event Configuration
+
+# World Border Settings
+world-border:
+  # Initial border size when game starts (in blocks)
+  initial-size: 1000
+  # Final border size when fully shrunk (in blocks)
+  final-size: 50
+  # Grace period before border starts shrinking (in seconds)
+  grace-period: 600 # 10 minutes
+  # How many blocks the border shrinks per second
+  shrink-speed: 0.5
+
+# PvP Settings
+pvp:
+  # Grace period before PvP is enabled (in seconds)
+  grace-period: 900 # 15 minutes
+
+# Game Settings
+game:
+  # World name for the UHC game
+  world-name: "uhc_world"
+  # Countdown before game starts (in seconds)
+  countdown: 10
