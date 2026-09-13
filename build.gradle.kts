@@ -1,13 +1,16 @@
 plugins {
-    id("java")
-    id("com.gradleup.shadow") version "9.2.2"
+    kotlin("jvm") version "2.4.10"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.boes.UHC"
-version = "1.3"
+version = "2.0"
 
-java {
-    toolchain.languageVersion.set(JavaLanguageVersion.of(21))
+kotlin {
+    jvmToolchain(25)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_25)
+    }
 }
 
 repositories {
@@ -17,18 +20,13 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.8-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
 
     implementation("co.aikar:acf-paper:0.5.1-SNAPSHOT")
-    implementation("fr.mrmicky:fastboard:2.1.5")
+    implementation("fr.mrmicky:fastboard:2.2.1")
 }
 
 tasks {
-    compileJava {
-        options.encoding = "UTF-8"
-        options.release.set(21)
-    }
-
     jar {
         archiveBaseName.set("UHC")
     }
@@ -36,8 +34,11 @@ tasks {
     shadowJar {
         archiveBaseName.set("UHC")
         archiveClassifier.set("")
-        minimize()
+        minimize {
+            exclude(dependency("org.jetbrains.kotlin:.*:.*"))
+        }
         relocate("co.aikar.commands", "com.boes.UHC.libs.acf")
+        relocate("co.aikar.locales", "com.boes.UHC.libs.locales")
         relocate("fr.mrmicky.fastboard", "com.boes.UHC.libs.fastboard")
     }
 

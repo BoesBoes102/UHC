@@ -1,24 +1,59 @@
-# UHC Event Configuration
+world:
+  name: "uhc_world"
+  # Pre-generate every chunk inside the border after the world is created.
+  pregenerate: true
+  # Chunk requests kept in flight at once while pre-generating.
+  pregenerate-chunks-per-tick: 8
 
-# World Border Settings
 world-border:
-  # Initial border size when game starts (in blocks)
   initial-size: 1000
-  # Final border size when fully shrunk (in blocks)
   final-size: 50
-  # Grace period before border starts shrinking (in seconds)
-  grace-period: 600 # 10 minutes
-  # How many blocks the border shrinks per second
+  # Seconds after the release cooldown before the border starts moving.
+  grace-period: 600
+  # Blocks the border shrinks per second.
   shrink-speed: 0.5
+  warning-distance: 50
+  damage-amount: 0.2
 
-# PvP Settings
 pvp:
-  # Grace period before PvP is enabled (in seconds)
-  grace-period: 900 # 15 minutes
+  # Seconds of protection after the release cooldown. Drives the red boss bar.
+  grace-period: 900
 
-# Game Settings
-game:
-  # World name for the UHC game
-  world-name: "uhc_world"
-  # Countdown before game starts (in seconds)
-  countdown: 10
+scatter:
+  # Players spawn between these two fractions of the border radius.
+  ring-inner-percent: 0.7
+  ring-outer-percent: 0.95
+  # Minimum blocks between two spawn points.
+  minimum-distance: 40
+  # Attempts per player before falling back to a less ideal spot.
+  attempts: 40
+
+phases:
+  kit-selection-seconds: 30
+  release-cooldown-seconds: 10
+
+rejoin:
+  # Seconds a disconnected player has to come back before being eliminated.
+  grace-seconds: 60
+
+teleports:
+  # Ticks between each player teleport when starting or ending a game.
+  interval-ticks: 5
+
+end:
+  # Seconds between the winner announcement and restoring everyone.
+  restore-delay-seconds: 60
+
+golden-head:
+  regeneration-seconds: 5
+  regeneration-amplifier: 1
+  absorption-hearts: 4
+  absorption-seconds: 120
+
+modifiers:
+  vein-miner: true
+  tree-capitator: true
+  auto-smelt-ores: true
+  auto-cook-drops: true
+  sharpened-tools: true
+  golden-heads: true

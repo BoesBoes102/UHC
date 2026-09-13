@@ -1,13 +1,13 @@
 name: UHCEvent
-version: 1.3
-main: com.boes.uhc.UHCEvent
-api-version: 1.21
+version: 2.0
+main: com.boes.uhc.UHCPlugin
+api-version: 26.2
 description: A complete UHC minigame plugin
 
 commands:
   uhc:
     description: UHC game command
-    usage: /uhc <start|stop|reload|status>
+    usage: /uhc <status|start|stop|regenerate>
 
 permissions:
   uhc.admin:
